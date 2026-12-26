@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>日本 3D 地圖 · Japan 3D Map</title>
+<link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+<div id="map"></div>
+<aside id="panel">
+  <h1>🗾 日本 3D 地圖</h1>
+  <p class="sub">資料來源：Japan Analysis（日脈通 JP Pulse）· J-SHIS / HERP / OSM</p>
+
+  <h2>底圖 Basemap</h2>
+  <select id="basemap">
+    <option value="liberty">OpenFreeMap Liberty（3D 建築）</option>
+    <option value="positron">OpenFreeMap Positron（淺色）</option>
+    <option value="bright">OpenFreeMap Bright</option>
+    <option value="satellite">衛星影像（Esri）</option>
+  </select>
+  <label><input type="checkbox" id="terrain" checked /> 3D 地形（AWS Terrain Tiles）</label>
+  <label>地形誇張 <input type="range" id="exag" min="1" max="4" step="0.5" value="1.5" /></label>
+  <label><input type="checkbox" id="globe" /> 地球儀投影 Globe</label>
+
+  <h2>視覺化模式 Mode</h2>
+  <div id="modes"></div>
+
+  <div id="metricBox">
+    <h2>縣別指標 Metric</h2>
+    <select id="metric"></select>
+    <label>高度倍數 <input type="range" id="scale" min="0.2" max="3" step="0.1" value="1" /></label>
+  </div>
+
+  <h2>疊加圖層 Overlays</h2>
+  <label><input type="checkbox" id="ovFaults" checked /> 活斷層（3D 弧線，按等級）</label>
+  <label><input type="checkbox" id="ovSub" /> 海溝型震源區</label>
+  <label><input type="checkbox" id="ovStations" /> 鐵道車站（3D 柱）</label>
+
+  <h2>視角 View</h2>
+  <div class="row">
+    <button data-view="japan">全日本</button>
+    <button data-view="tokyo">東京</button>
+    <button data-view="fuji">富士山</button>
+    <button data-view="alps">日本阿爾卑斯</button>
+    <button data-view="osaka">大阪</button>
+  </div>
+  <div class="row"><button id="rotate">自動旋轉 ▶</button><button id="reset">重設傾角</button></div>
+  <div id="legend"></div>
+</aside>
+<div id="tip"></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
